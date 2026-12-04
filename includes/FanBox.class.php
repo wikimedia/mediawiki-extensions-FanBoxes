@@ -548,14 +548,6 @@ class FanBox {
 			$this->exists = true;
 		}
 
-		$stats = $services->getStatsdDataFactory();
-		if ( $this->dataLoaded ) {
-			wfDebug( "loaded Fan:{$this->name} from cache\n" );
-			$stats->increment( 'fantag_cache_hit' );
-		} else {
-			$stats->increment( 'fantag_cache_miss' );
-		}
-
 		return $this->dataLoaded;
 	}
 
